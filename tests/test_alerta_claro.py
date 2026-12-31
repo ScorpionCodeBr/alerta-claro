@@ -216,5 +216,63 @@ def test_cli_template_cap_and_corpus(capsys):
     assert "Complete: 1/7" in out
 
 
+# ---------- batch season archives (D1) ----------
+
+def test_batch_scores_season_archive_per_municipality():
+    from alerta_claro.batch import load_archive, score_archive
+    summary = score_archive(load_archive(str(EXAMPLES / "season-archive.json")))
+    assert summary["synthetic"] is True
+    assert summary["overall"]["total"] == 8
+    # the corpus's one complete alert plus the extra complete storm alert
+    assert summary["overall"]["complete"] == 2
+    assert summary["overall"]["complete_pct"] == 25.0
+    assert set(summary["municipalities"]) == {"Santa Aurora do Vale"}
+    muni = summary["municipalities"]["Santa Aurora do Vale"]
+    assert muni["total"] == 8 and muni["complete"] == 2
+    assert summary["overall"]["element_failures"]["expires"] >= 2
+    assert "flood" in summary["hazards"] and "storm" in summary["hazards"]
+
+
+def test_batch_accepts_bare_corpus_list_and_groups_by_location():
+    from alerta_claro.batch import load_archive, score_archive
+    summary = score_archive(load_archive(str(EXAMPLES / "corpus.json")))
+    assert summary["overall"]["total"] == 7
+    assert summary["overall"]["complete"] == 1
+    assert "Santa Aurora do Vale" in summary["municipalities"]
+
+
+def test_batch_html_report_is_standalone_escaped_and_trilingual():
+    from alerta_claro.batch import load_archive, render_html_report, score_archive
+    archive = load_archive(str(EXAMPLES / "season-archive.json"))
+    archive["entries"][0]["alert"].headline = "<script>alert(1)</script>"
+    summary = score_archive(archive)
+    for lang, needle in (("pt", "Relatório da temporada"),
+                         ("en", "Season report"),
+                         ("es", "Informe de la temporada")):
+        page = render_html_report(summary, lang=lang)
+        assert page.startswith("<!DOCTYPE html>")
+        assert needle in page
+        assert "Santa Aurora do Vale" in page
+        assert "25.0%" in page
+        assert "<script>alert(1)</script>" not in page
+        assert "&lt;script&gt;" in page
+        # honest limits ride along in every language version
+        assert "COMPLETE" in page or "COMPLETO" in page
+
+
+def test_cli_batch_writes_html_and_json(capsys, tmp_path):
+    from alerta_claro.cli import main
+    out = tmp_path / "season.html"
+    assert main(["batch", str(EXAMPLES / "season-archive.json"),
+                 "-o", str(out), "--lang", "pt"]) == 0
+    text = out.read_text(encoding="utf-8")
+    assert "Santa Aurora do Vale" in text and "25.0%" in text
+    printed = capsys.readouterr().out
+    assert "Completos: 2/8" in printed
+    assert main(["batch", str(EXAMPLES / "season-archive.json"), "--json"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["overall"]["total"] == 8
+
+
 def test_version():
     assert __version__ == "0.1.0"

@@ -1,0 +1,134 @@
+{
+  "municipality": "Santa Aurora do Vale",
+  "season": "Temporada de chuvas 2026 (exemplo sintético)",
+  "synthetic": true,
+  "note": "Synthetic example archive: fictional alerts, fictional municipality (Santa Aurora do Vale does not exist). Not real data from any body.",
+  "alerts": [
+    {
+      "id": "so-o-municipio",
+      "date": "2026-01-10",
+      "alert": {
+        "action": "Fique atento",
+        "channel": "sms",
+        "hazard": "flood",
+        "headline": "Chuva forte hoje no município",
+        "location": "Santa Aurora do Vale",
+        "onset": "2026-01-10T18:00:00-03:00",
+        "source": "Defesa Civil de Santa Aurora do Vale"
+      }
+    },
+    {
+      "id": "sem-hora-de-fim",
+      "date": "2026-01-11",
+      "alert": {
+        "action": "Fique dentro de casa, longe de janelas, e não se abrigue debaixo de árvores.",
+        "certainty": "likely",
+        "channel": "sms",
+        "consequences": "O vento pode derrubar árvores e telhados.",
+        "hazard": "storm",
+        "headline": "Tempestade forte com vento e raios",
+        "location": "Santa Aurora do Vale",
+        "location_detail": "bairros Alto da Serra e Beira-Rio, margens do rio das Pedras",
+        "onset": "2026-01-10T18:00:00-03:00",
+        "source": "Defesa Civil de Santa Aurora do Vale"
+      }
+    },
+    {
+      "id": "sem-local-especifico",
+      "date": "2026-01-12",
+      "alert": {
+        "action": "Saia de casa ao primeiro sinal de rachadura e vá para a Escola Municipal.",
+        "certainty": "possible",
+        "channel": "sms",
+        "consequences": "A terra pode descer sobre casas nas encostas.",
+        "expires": "2026-01-11T08:00:00-03:00",
+        "hazard": "landslide",
+        "headline": "Risco de deslizamento",
+        "location": "Santa Aurora do Vale",
+        "onset": "2026-01-10T20:00:00-03:00",
+        "source": "Defesa Civil de Santa Aurora do Vale"
+      }
+    },
+    {
+      "id": "sem-acao",
+      "date": "2026-01-13",
+      "alert": {
+        "certainty": "observed",
+        "channel": "cell_broadcast",
+        "consequences": "A água pode chegar a 1 metro dentro das casas do Beira-Rio.",
+        "expires": "2026-01-11T06:00:00-03:00",
+        "hazard": "flood",
+        "headline": "Rio das Pedras subindo rapidamente",
+        "location": "Santa Aurora do Vale",
+        "location_detail": "bairro Beira-Rio, margens do rio das Pedras",
+        "onset": "2026-01-10T19:00:00-03:00",
+        "source": "Defesa Civil de Santa Aurora do Vale"
+      }
+    },
+    {
+      "id": "sem-fonte",
+      "date": "2026-01-14",
+      "alert": {
+        "action": "Saia agora para o ponto alto da comunidade e não use a estrada do vale.",
+        "certainty": "possible",
+        "channel": "cell_broadcast",
+        "consequences": "A onda pode atingir a comunidade em poucos minutos.",
+        "expires": "2026-01-11T12:00:00-03:00",
+        "hazard": "dam",
+        "headline": "Risco de rompimento de barragem",
+        "location": "Santa Aurora do Vale",
+        "location_detail": "comunidade de Baixo Vale, abaixo da barragem do rio das Pedras",
+        "onset": "2026-01-10T19:30:00-03:00"
+      }
+    },
+    {
+      "id": "generico-total",
+      "date": "2026-01-15",
+      "alert": {
+        "channel": "sms",
+        "headline": "Atenção: chuva forte",
+        "source": "Defesa Civil"
+      }
+    },
+    {
+      "id": "completo",
+      "date": "2026-01-16",
+      "alert": {
+        "action": "Saia de casa agora e vá para a Escola Municipal do Alto da Serra. Não atravesse rua ou ponte com água corrente. Leve documentos, remédios e o celular.",
+        "certainty": "likely",
+        "channel": "cell_broadcast",
+        "consequences": "A água pode chegar a 1 metro dentro das casas do Beira-Rio e interromper a ponte central.",
+        "contact": "Emergência: 199.",
+        "expires": "2026-01-11T06:00:00-03:00",
+        "geocode_ibge": "0000000",
+        "hazard": "flood",
+        "headline": "Risco de enchente: rio das Pedras acima da cota de alerta",
+        "language": "pt-BR",
+        "location": "Santa Aurora do Vale",
+        "location_detail": "bairro Beira-Rio, ruas às margens do rio das Pedras",
+        "onset": "2026-01-10T18:00:00-03:00",
+        "source": "Defesa Civil de Santa Aurora do Vale"
+      }
+    },
+    {
+      "id": "completo-tempestade",
+      "date": "2026-02-02",
+      "alert": {
+        "action": "Saia de casa agora e vá para a Escola Municipal do Alto da Serra. Não atravesse rua ou ponte com água corrente. Leve documentos, remédios e o celular.",
+        "certainty": "likely",
+        "channel": "cell_broadcast",
+        "consequences": "A água pode chegar a 1 metro dentro das casas do Beira-Rio e interromper a ponte central.",
+        "contact": "Emergência: 199.",
+        "expires": "2026-01-11T06:00:00-03:00",
+        "geocode_ibge": "0000000",
+        "hazard": "storm",
+        "headline": "Tempestade forte com vento e raios esta noite",
+        "language": "pt-BR",
+        "location": "Santa Aurora do Vale",
+        "location_detail": "bairro Beira-Rio, ruas às margens do rio das Pedras",
+        "onset": "2026-01-10T18:00:00-03:00",
+        "source": "Defesa Civil de Santa Aurora do Vale"
+      }
+    }
+  ]
+}

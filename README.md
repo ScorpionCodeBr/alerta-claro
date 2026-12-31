@@ -58,6 +58,9 @@ street.
    UCS-2) and Cell Broadcast pages of 360 characters.
 5. **Exports to CAP v1.2 XML** and structurally validates the export,
    ready to hand to whatever official system the team already uses.
+6. **Lints a whole season in batch**: one archive JSON in, a standalone
+   HTML season report per municipality out — "only X% of your city
+   were complete", failures by element, scores by hazard.
 
 ## Quick start
 
@@ -69,6 +72,7 @@ alerta-claro lint examples/alerta-completo.json    # 100/100 (exit 0)
 alerta-claro template flood --lang pt              # a flood template (JSON)
 alerta-claro cap examples/alerta-completo.json -o alerta.xml
 alerta-claro corpus                                # score the failure-mode corpus
+alerta-claro batch examples/season-archive.json -o season.html   # season report
 ```
 
 An alert is a small JSON object — source, hazard, headline, location,

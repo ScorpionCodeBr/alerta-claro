@@ -20,7 +20,7 @@ company, on calendar time, or on adoption by anyone. Version stays in the
 - [x] B6. CAP v1.2 export (with IBGE geocode support; unparseable timestamps omitted, never exported broken)
 - [x] B7. CAP structural validator (required elements, enumerations, ISO timestamps)
 - [x] B8. Corpus of synthetic alerts mirroring the documented failure modes, with aggregate scoring report
-- [x] B9. CLI: `lint`, `template`, `cap`, `corpus` (lint exits 1 on an incomplete alert)
+- [x] B9. CLI: `lint`, `template`, `cap`, `corpus`, `batch` (lint exits 1 on an incomplete alert)
 
 ### C — Proof of work
 - [x] C1. Synthetic examples (one complete alert, one typically bad alert, the 7-alert corpus), clearly labelled, fictional municipality
@@ -29,14 +29,15 @@ company, on calendar time, or on adoption by anyone. Version stays in the
 - [x] C4. Trilingual GitHub Pages site generated from the Markdown sources
 
 ### D — Depth (remaining)
-- [ ] D1. Batch mode: lint a whole season archive of alerts at once and emit an HTML season report per municipality (the "1.83% of your city" report)
+- [x] D1. Batch mode: lint a whole season archive of alerts at once and emit an HTML season report per municipality (the "1.83% of your city" report)
 - [ ] D2. Brazilian CAP profile: documented sender-identifier conventions and IBGE geocode usage for municipal teams, with examples per hazard
 - [ ] D3. Calibration study: score a documented, publicly available historical alert dataset end-to-end and publish the methodology note comparing linter verdicts with the published completeness figures
 
 ## Current state
 
-**14/17 sub-milestones = 82% of v1.0** after the initial build.
-Remaining: D1, D2, D3 — all pure code and documents, none requires any
+**15/17 sub-milestones = 88% of v1.0** (D1 batch season reports landed
+after the initial build).
+Remaining: D2, D3 — all pure code and documents, none requires any
 external actor. Sending alerts and integrating with official systems are
 **not** on this roadmap at any version: they are the official bodies' job,
 by design and by law.

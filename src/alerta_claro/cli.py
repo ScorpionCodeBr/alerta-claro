@@ -1,9 +1,10 @@
-"""Command line: alerta-claro lint | template | cap | corpus.
+"""Command line: alerta-claro lint | template | cap | corpus | batch.
 
   alerta-claro lint alerta.json [--lang pt|en|es] [--json]
   alerta-claro template flood [--lang pt|en|es]
   alerta-claro cap alerta.json [-o alerta.xml]
   alerta-claro corpus [corpus.json] [--json]
+  alerta-claro batch season.json [-o report.html] [--lang pt|en|es] [--json]
 
 Exit code of `lint` is 0 when the alert is complete (score 100) and 1
 otherwise, so a team can gate a draft in a script. `cap` exits 1 if the
@@ -18,6 +19,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
+from .batch import load_archive, render_html_report, score_archive
 from .cap import to_cap, validate_cap
 from .corpus import load_corpus, score_corpus
 from .linter import lint
@@ -100,6 +102,38 @@ def cmd_corpus(args) -> int:
     return 0
 
 
+BATCH_LABEL = {
+    "pt": "Completos: {complete}/{total} = {pct}% · Nota média: {mean}",
+    "en": "Complete: {complete}/{total} = {pct}% · Mean score: {mean}",
+    "es": "Completos: {complete}/{total} = {pct}% · Nota media: {mean}",
+}
+
+
+def cmd_batch(args) -> int:
+    try:
+        summary = score_archive(load_archive(args.file))
+    except (OSError, ValueError) as exc:
+        print(f"batch error: {exc}", file=sys.stderr)
+        return 1
+    if args.json:
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
+        return 0
+    if args.out:
+        Path(args.out).write_text(
+            render_html_report(summary, lang=args.lang), encoding="utf-8")
+        print(f"HTML report written to {args.out}")
+    overall = summary["overall"]
+    for name, muni in summary["municipalities"].items():
+        shown = name or "-"
+        print(f"{shown}: " + BATCH_LABEL[args.lang].format(
+            complete=muni["complete"], total=muni["total"],
+            pct=muni["complete_pct"], mean=muni["mean_score"]))
+    print("Overall: " + BATCH_LABEL[args.lang].format(
+        complete=overall["complete"], total=overall["total"],
+        pct=overall["complete_pct"], mean=overall["mean_score"]))
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="alerta-claro",
@@ -128,6 +162,13 @@ def main(argv=None) -> int:
     p.add_argument("file", nargs="?", default="")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_corpus)
+
+    p = sub.add_parser("batch", help="lint a whole season archive and emit an HTML season report per municipality")
+    p.add_argument("file")
+    p.add_argument("-o", "--out", help="write the HTML season report to this file")
+    p.add_argument("--lang", choices=("pt", "en", "es"), default="pt")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_batch)
 
     args = parser.parse_args(argv)
     return args.func(args)

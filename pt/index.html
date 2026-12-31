@@ -58,7 +58,9 @@
 <p>  som, lideranças comunitárias e aviso porta a porta continuam   insubstituíveis onde faltam celular, sinal ou leitura. O Alerta Claro   melhora o texto que alimenta todos esses canais; não substitui   nenhum deles.</p>
 <ul><li><strong>Os números do estudo são citados, não remedidos.</strong> Os 1,83% /</li></ul>
 <p>  5,9% / 9% vêm do estudo da PUCPR conforme divulgado em novembro de   2026; os números do Rio Grande do Sul são o balanço oficial de 2024.   Se as fontes primárias forem revistas, esta nota deve ser revista   junto.</p>
-<h2>8. Para quem é</h2>
+<h2>8. Relatórios de temporada em lote</h2>
+<p><code>alerta-claro batch temporada.json -o relatorio.html</code> revisa um arquivo de temporada inteiro de uma vez: um único JSON com muitos alertas, agrupados por município, e emite um relatório HTML da temporada — total de alertas, quantos estavam completos (“só X% da sua cidade”), nota média e mediana, falhas por elemento, notas por perigo e a tabela itemizada por alerta. O relatório não precisa de nenhum recurso externo, funciona offline, escapa todos os valores e é gerado em português, inglês ou espanhol (<code>--lang</code>). Uma lista no formato do corpus também é aceita; cada entrada pode trazer seu próprio município, com reserva para o município do arquivo e depois para o local do alerta. O exemplo incluído (<code>examples/season-archive.json</code>) é <strong>sintético</strong>: alertas fictícios do município fictício de Santa Aurora do Vale — o espelho local do 1,83% do estudo, não dados reais de nenhum órgão. Valem os mesmos limites honestos: 100 significa completo, nunca correto, e a ferramenta continua sem enviar nada.</p>
+<h2>9. Para quem é</h2>
 <p>Para o coordenador municipal de defesa civil que é também o motorista, a secretária e a assessoria de imprensa. A ferramenta não pressupõe formação: se uma correção não puder ser entendida por esse leitor, a correção é que está errada, não o leitor.</p>
 <hr>
 <h1>MANIFESTO — Alerta Claro</h1>

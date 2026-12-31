@@ -59,6 +59,9 @@ sobre a sua rua.
 5. **Exporta para CAP v1.2 XML** e valida estruturalmente a
    exportação, pronto para entregar ao sistema oficial que a equipe já
    usa.
+6. **Revisa uma temporada inteira em lote**: entra um JSON de arquivo,
+   sai um relatório HTML da temporada por município — “só X% da sua
+   cidade estavam completos”, falhas por elemento, notas por perigo.
 
 ## Início rápido
 
@@ -70,6 +73,7 @@ alerta-claro lint examples/alerta-completo.json    # 100/100 (sai 0)
 alerta-claro template flood --lang pt              # um modelo de enchente (JSON)
 alerta-claro cap examples/alerta-completo.json -o alerta.xml
 alerta-claro corpus                                # pontua o corpus de modos de falha
+alerta-claro batch examples/season-archive.json -o temporada.html  # relatório da temporada
 ```
 
 Um alerta é um objeto JSON pequeno — fonte, perigo, título, local,

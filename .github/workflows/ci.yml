@@ -24,3 +24,5 @@ jobs:
           PYTHONPATH=src python -m alerta_claro template dam --lang es > /dev/null
           PYTHONPATH=src python -m alerta_claro cap examples/alerta-completo.json --sent 2026-01-10T17:00:00-03:00 > /dev/null
           PYTHONPATH=src python -m alerta_claro corpus examples/corpus.json > /dev/null
+          PYTHONPATH=src python -m alerta_claro batch examples/season-archive.json -o /tmp/season.html > /dev/null
+          grep -q "Santa Aurora do Vale" /tmp/season.html

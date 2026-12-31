@@ -133,7 +133,26 @@ existe.
   oficial de 2024. Si las fuentes primarias se revisan, esta nota debe
   revisarse con ellas.
 
-## 8. Para quién es
+## 8. Informes de temporada por lote
+
+`alerta-claro batch temporada.json -o informe.html` revisa un
+archivo de temporada entero de una vez: un único JSON con muchos
+alertas, agrupados por municipio, y emite un informe HTML de la
+temporada — total de alertas, cuántos estaban completos («solo el
+X% de su ciudad»), nota media y mediana, fallos por elemento, notas
+por peligro y la tabla itemizada por alerta. El informe no necesita
+ningún recurso externo, funciona sin conexión, escapa todos los
+valores y se genera en portugués, inglés o español (`--lang`).
+También se acepta una lista en el formato del corpus; cada entrada
+puede traer su propio municipio, con reserva al municipio del
+archivo y después al lugar del alerta. El ejemplo incluido
+(`examples/season-archive.json`) es **sintético**: alertas ficticias
+del municipio ficticio de Santa Aurora do Vale — el espejo local del
+1,83% del estudio, no datos reales de ningún organismo. Rigen los
+mismos límites honestos: 100 significa completo, nunca correcto, y
+la herramienta sigue sin enviar nada.
+
+## 9. Para quién es
 
 Para el coordinador municipal de defensa civil que es también el
 conductor, la secretaria y la oficina de prensa. La herramienta no

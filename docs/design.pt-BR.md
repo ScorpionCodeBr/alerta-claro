@@ -129,7 +129,26 @@ suas estatísticas — os alertas são fictícios e o município dos exemplos
   Se as fontes primárias forem revistas, esta nota deve ser revista
   junto.
 
-## 8. Para quem é
+## 8. Relatórios de temporada em lote
+
+`alerta-claro batch temporada.json -o relatorio.html` revisa um
+arquivo de temporada inteiro de uma vez: um único JSON com muitos
+alertas, agrupados por município, e emite um relatório HTML da
+temporada — total de alertas, quantos estavam completos (“só X% da
+sua cidade”), nota média e mediana, falhas por elemento, notas por
+perigo e a tabela itemizada por alerta. O relatório não precisa de
+nenhum recurso externo, funciona offline, escapa todos os valores e
+é gerado em português, inglês ou espanhol (`--lang`). Uma lista no
+formato do corpus também é aceita; cada entrada pode trazer seu
+próprio município, com reserva para o município do arquivo e depois
+para o local do alerta. O exemplo incluído
+(`examples/season-archive.json`) é **sintético**: alertas fictícios
+do município fictício de Santa Aurora do Vale — o espelho local do
+1,83% do estudo, não dados reais de nenhum órgão. Valem os mesmos
+limites honestos: 100 significa completo, nunca correto, e a
+ferramenta continua sem enviar nada.
+
+## 9. Para quem é
 
 Para o coordenador municipal de defesa civil que é também o motorista,
 a secretária e a assessoria de imprensa. A ferramenta não pressupõe

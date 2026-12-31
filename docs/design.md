@@ -122,7 +122,25 @@ the alerts are fictional and the municipality in the examples
   the Rio Grande do Sul figures are the official 2024 balance. If the
   primary sources are revised, this note must be revised with them.
 
-## 8. Who it is for
+## 8. Batch season reports
+
+`alerta-claro batch season.json -o report.html` lints a whole season
+archive at once: one JSON file holding many alerts, grouped per
+municipality, and emits a standalone HTML season report — total
+alerts, how many were complete ("only X% of your city"), mean and
+median score, failures by element, scores by hazard, and the
+itemised per-alert table. The report needs no external assets, works
+offline, escapes every value, and is generated in Portuguese, English
+or Spanish (`--lang`). A bare corpus-style list is also accepted;
+entries may carry their own municipality, falling back to the
+archive-level municipality and then to the alert's location. The
+bundled example (`examples/season-archive.json`) is **synthetic**:
+fictional alerts for the fictional municipality of Santa Aurora do
+Vale — the local mirror of the study's 1.83% headline, not real data
+from any body. The same honest limits apply: 100 means complete,
+never correct, and the tool still sends nothing.
+
+## 9. Who it is for
 
 The municipal civil-defence coordinator who is also the driver, the
 secretary and the press office. The tool assumes no training: if a fix
