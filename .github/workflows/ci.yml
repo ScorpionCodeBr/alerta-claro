@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test runner
+        run: pip install pytest
+      - name: Run unit tests
+        run: python -m pytest tests/ -q
+      - name: Smoke-test the CLI on synthetic examples
+        run: |
+          PYTHONPATH=src python -m alerta_claro lint examples/alerta-completo.json > /dev/null
+          PYTHONPATH=src python -m alerta_claro lint examples/alerta-ruim.json > /dev/null || test $? -eq 1
+          PYTHONPATH=src python -m alerta_claro template flood --lang pt > /dev/null
+          PYTHONPATH=src python -m alerta_claro template dam --lang es > /dev/null
+          PYTHONPATH=src python -m alerta_claro cap examples/alerta-completo.json --sent 2026-01-10T17:00:00-03:00 > /dev/null
+          PYTHONPATH=src python -m alerta_claro corpus examples/corpus.json > /dev/null

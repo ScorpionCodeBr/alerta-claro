@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alerta-claro"
+version = "0.1.0"
+description = "Alert linter and template builder for civil-defence teams: Warning Response Model completeness scoring with plain-language fixes, a template library for the main Brazilian hazards, and CAP (Common Alerting Protocol) XML export. Sends nothing."
+readme = "README.md"
+license = { text = "AGPL-3.0-or-later" }
+requires-python = ">=3.10"
+
+[project.scripts]
+alerta-claro = "alerta_claro.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
