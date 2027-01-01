@@ -65,6 +65,10 @@ que era sobre su calle.
    sale un informe HTML de la temporada por municipio — «solo el X%
    de su ciudad estaba completo», fallos por elemento, notas por
    peligro.
+7. **Documenta un perfil CAP brasileño**: convención recomendada de
+   identificador de remitente estable y uso del geocódigo IBGE, con un
+   ejemplo sintético por peligro (`docs/cap-profile.es.md`,
+   `alerta-claro profile`). Una recomendación, no una norma oficial.
 
 ## Inicio rápido
 

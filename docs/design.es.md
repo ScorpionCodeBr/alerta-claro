@@ -152,7 +152,22 @@ del municipio ficticio de Santa Aurora do Vale — el espejo local del
 mismos límites honestos: 100 significa completo, nunca correcto, y
 la herramienta sigue sin enviar nada.
 
-## 9. Para quién es
+## 9. Perfil CAP brasileño
+
+`docs/cap-profile.es.md` documenta el perfil brasileño recomendado:
+un identificador de remitente estable
+(`br.<uf>.<slug-del-municipio>.<slug-del-organismo>`, nunca una
+persona, un teléfono ni una palabra genérica) y el uso del geocódigo
+IBGE (`valueName` `IBGE`, el código real de 7 dígitos del municipio;
+el comprobador verifica solo el formato, nunca el dígito verificador).
+`alerta-claro profile` imprime un ejemplo sintético por peligro —
+municipio ficticio, código marcador `0000000`, que reprueba la
+comprobación del perfil a propósito — y genera y comprueba
+identificadores y códigos. El perfil es una recomendación, no una
+norma oficial: el sistema oficial que el equipo ya usa prevalece
+donde difieran, y la herramienta sigue sin enviar nada.
+
+## 10. Para quién es
 
 Para el coordinador municipal de defensa civil que es también el
 conductor, la secretaria y la oficina de prensa. La herramienta no

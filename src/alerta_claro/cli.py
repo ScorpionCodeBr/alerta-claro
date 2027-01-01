@@ -21,6 +21,8 @@ from pathlib import Path
 from . import __version__
 from .batch import load_archive, render_html_report, score_archive
 from .cap import to_cap, validate_cap
+from .cap_profile import (profile_examples, sender_identifier,
+                          validate_ibge_code, validate_sender_identifier)
 from .corpus import load_corpus, score_corpus
 from .linter import lint
 from .model import Alert
@@ -134,6 +136,36 @@ def cmd_batch(args) -> int:
     return 0
 
 
+def cmd_profile(args) -> int:
+    if args.municipality:
+        if not args.uf:
+            print("profile: --uf is required with --municipality", file=sys.stderr)
+            return 1
+        sender = sender_identifier(args.municipality, args.uf, args.body)
+        print(sender)
+        errors = validate_sender_identifier(sender)
+        for err in errors:
+            print(f"profile: {err}", file=sys.stderr)
+        return 1 if errors else 0
+    if args.check_ibge:
+        errors = validate_ibge_code(args.check_ibge)
+        for err in errors:
+            print(f"profile: {err}", file=sys.stderr)
+        if not errors:
+            print(f"IBGE {args.check_ibge}: shape OK (check digit not verified)")
+        return 1 if errors else 0
+    examples = profile_examples()
+    if args.json:
+        print(json.dumps(examples, ensure_ascii=False, indent=2))
+        return 0
+    for ex in examples:
+        print(f"{ex['hazard']}: sender={ex['sender']} "
+              f"geocode IBGE={ex['geocode']['value']} "
+              f"category={ex['category']} urgency={ex['urgency']} "
+              f"severity={ex['severity']}")
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="alerta-claro",
@@ -162,6 +194,14 @@ def main(argv=None) -> int:
     p.add_argument("file", nargs="?", default="")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_corpus)
+
+    p = sub.add_parser("profile", help="Brazilian CAP profile: sender identifier and IBGE geocode conventions, with examples per hazard")
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--municipality", default="", help="build the recommended sender identifier for this municipality")
+    p.add_argument("--uf", default="", help="federation-unit sigla, e.g. SP (used with --municipality)")
+    p.add_argument("--body", default="Defesa Civil", help="issuing body name (used with --municipality)")
+    p.add_argument("--check-ibge", default="", help="check the shape of a 7-digit IBGE municipality code")
+    p.set_defaults(func=cmd_profile)
 
     p = sub.add_parser("batch", help="lint a whole season archive and emit an HTML season report per municipality")
     p.add_argument("file")

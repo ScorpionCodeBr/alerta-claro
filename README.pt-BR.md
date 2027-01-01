@@ -62,6 +62,10 @@ sobre a sua rua.
 6. **Revisa uma temporada inteira em lote**: entra um JSON de arquivo,
    sai um relatório HTML da temporada por município — “só X% da sua
    cidade estavam completos”, falhas por elemento, notas por perigo.
+7. **Documenta um perfil CAP brasileiro**: convenção recomendada de
+   identificador de remetente estável e uso do geocódigo IBGE, com um
+   exemplo sintético por perigo (`docs/cap-profile.pt-BR.md`,
+   `alerta-claro profile`). Uma recomendação, não uma norma oficial.
 
 ## Início rápido
 

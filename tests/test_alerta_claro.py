@@ -274,5 +274,69 @@ def test_cli_batch_writes_html_and_json(capsys, tmp_path):
     assert data["overall"]["total"] == 8
 
 
+# ---------- Brazilian CAP profile (D2) ----------
+
+def test_profile_sender_identifier_convention():
+    from alerta_claro.cap_profile import (sender_identifier, slugify,
+                                          validate_sender_identifier)
+    assert slugify("São Paulo") == "sao-paulo"
+    assert sender_identifier("São Paulo", "SP") == "br.sp.sao-paulo.defesa-civil"
+    assert validate_sender_identifier("br.sp.sao-paulo.defesa-civil") == []
+    # generic, personal-style and malformed senders are rejected
+    assert validate_sender_identifier("autoridades") != []
+    assert validate_sender_identifier("Defesa Civil de São Paulo") != []
+    assert validate_sender_identifier("br.sp.sao-paulo") != []
+    assert validate_sender_identifier("") != []
+    # the fictional example follows the shape but its UF is fictional
+    errs = validate_sender_identifier("br.xx.santa-aurora-do-vale.defesa-civil")
+    assert errs and "UF" in errs[0]
+
+
+def test_profile_ibge_code_shape_only():
+    from alerta_claro.cap_profile import validate_ibge_code
+    assert validate_ibge_code("3550308") == []   # São Paulo: shape + UF prefix
+    assert validate_ibge_code("5208707") == []   # Goiânia (GO = 52)
+    # the fictional placeholder fails on purpose; wrong shapes fail too
+    assert validate_ibge_code("0000000") != []
+    assert validate_ibge_code("355030") != []
+    assert validate_ibge_code("35503O8") != []
+    assert validate_ibge_code("") != []
+
+
+def test_profile_examples_cover_every_hazard_and_stay_synthetic():
+    from alerta_claro.cap_profile import profile_examples
+    examples = profile_examples()
+    assert {e["hazard"] for e in examples} == {
+        "flood", "landslide", "dam", "wildfire_smoke", "extreme_heat", "storm"}
+    for ex in examples:
+        assert ex["synthetic"] is True
+        assert "fictional" in ex["municipality"]
+        assert ex["geocode"]["valueName"] == "IBGE"
+        assert ex["geocode"]["value"] == "0000000"
+        assert ex["sender"].endswith(".defesa-civil")
+
+
+def test_cli_profile(capsys):
+    from alerta_claro.cli import main
+    assert main(["profile", "--municipality", "São Paulo", "--uf", "SP"]) == 0
+    assert capsys.readouterr().out.strip() == "br.sp.sao-paulo.defesa-civil"
+    assert main(["profile", "--check-ibge", "3550308"]) == 0
+    capsys.readouterr()
+    assert main(["profile", "--check-ibge", "0000000"]) == 1
+    capsys.readouterr()
+    assert main(["profile", "--json"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert len(data) == 6 and all(d["synthetic"] for d in data)
+
+
+def test_cap_export_still_validates_with_profile_sender():
+    # a profile-conformant sender flows into CAP and the export validates
+    alert = load_example("alerta-completo.json")
+    alert.source = "br.sp.sao-paulo.defesa-civil"
+    xml = to_cap(alert, sent="2026-01-10T17:00:00-03:00")
+    assert validate_cap(xml) == []
+    assert "br.sp.sao-paulo.defesa-civil" in xml
+
+
 def test_version():
     assert __version__ == "0.1.0"

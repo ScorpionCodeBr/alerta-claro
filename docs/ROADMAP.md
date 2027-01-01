@@ -30,14 +30,14 @@ company, on calendar time, or on adoption by anyone. Version stays in the
 
 ### D — Depth (remaining)
 - [x] D1. Batch mode: lint a whole season archive of alerts at once and emit an HTML season report per municipality (the "1.83% of your city" report)
-- [ ] D2. Brazilian CAP profile: documented sender-identifier conventions and IBGE geocode usage for municipal teams, with examples per hazard
+- [x] D2. Brazilian CAP profile: documented sender-identifier conventions and IBGE geocode usage for municipal teams, with examples per hazard
 - [ ] D3. Calibration study: score a documented, publicly available historical alert dataset end-to-end and publish the methodology note comparing linter verdicts with the published completeness figures
 
 ## Current state
 
-**15/17 sub-milestones = 88% of v1.0** (D1 batch season reports landed
-after the initial build).
-Remaining: D2, D3 — all pure code and documents, none requires any
+**16/17 sub-milestones = 94% of v1.0** (D1 batch season reports and
+the D2 Brazilian CAP profile landed after the initial build).
+Remaining: D3 — all pure code and documents, none requires any
 external actor. Sending alerts and integrating with official systems are
 **not** on this roadmap at any version: they are the official bodies' job,
 by design and by law.

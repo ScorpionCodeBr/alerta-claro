@@ -140,7 +140,21 @@ Vale — the local mirror of the study's 1.83% headline, not real data
 from any body. The same honest limits apply: 100 means complete,
 never correct, and the tool still sends nothing.
 
-## 9. Who it is for
+## 9. Brazilian CAP profile
+
+`docs/cap-profile.md` documents the recommended Brazilian profile:
+a stable sender identifier (`br.<uf>.<municipality-slug>.<body-slug>`,
+never a person, a phone number or a generic word) and IBGE geocode
+usage (`valueName` `IBGE`, the municipality's real 7-digit code;
+the checker validates the shape only, never the check digit).
+`alerta-claro profile` prints one synthetic example per hazard —
+fictional municipality, placeholder code `0000000`, which fails the
+profile check on purpose — and builds/checks identifiers and codes.
+The profile is a recommendation, not an official standard: the
+official system a team already uses wins where they differ, and the
+tool still sends nothing.
+
+## 10. Who it is for
 
 The municipal civil-defence coordinator who is also the driver, the
 secretary and the press office. The tool assumes no training: if a fix

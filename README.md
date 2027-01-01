@@ -61,6 +61,10 @@ street.
 6. **Lints a whole season in batch**: one archive JSON in, a standalone
    HTML season report per municipality out — "only X% of your city
    were complete", failures by element, scores by hazard.
+7. **Documents a Brazilian CAP profile**: a recommended stable sender
+   identifier convention and IBGE geocode usage, with one synthetic
+   example per hazard (`docs/cap-profile.md`, `alerta-claro profile`).
+   A recommendation, not an official standard.
 
 ## Quick start
 
