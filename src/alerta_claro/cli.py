@@ -1,10 +1,12 @@
-"""Command line: alerta-claro lint | template | cap | corpus | batch.
+"""Command line: alerta-claro lint | template | cap | corpus | batch |
+profile | calibrate.
 
   alerta-claro lint alerta.json [--lang pt|en|es] [--json]
   alerta-claro template flood [--lang pt|en|es]
   alerta-claro cap alerta.json [-o alerta.xml]
   alerta-claro corpus [corpus.json] [--json]
   alerta-claro batch season.json [-o report.html] [--lang pt|en|es] [--json]
+  alerta-claro calibrate [ipaws-sample.json] [--json]
 
 Exit code of `lint` is 0 when the alert is complete (score 100) and 1
 otherwise, so a team can gate a draft in a script. `cap` exits 1 if the
@@ -20,6 +22,7 @@ from pathlib import Path
 
 from . import __version__
 from .batch import load_archive, render_html_report, score_archive
+from .calibration import load_sample, run_calibration
 from .cap import to_cap, validate_cap
 from .cap_profile import (profile_examples, sender_identifier,
                           validate_ibge_code, validate_sender_identifier)
@@ -136,6 +139,44 @@ def cmd_batch(args) -> int:
     return 0
 
 
+CAL_LABEL = {
+    "pt": "Completos: {complete}/{total} = {pct}% · Nota média: {mean}",
+    "en": "Complete: {complete}/{total} = {pct}% · Mean score: {mean}",
+    "es": "Completos: {complete}/{total} = {pct}% · Nota media: {mean}",
+}
+CAL_REF_LABEL = {
+    "pt": "Referência PUCPR (SMS Brasil 2018–2023): completos {pct}%",
+    "en": "PUCPR reference (Brazil SMS 2018–2023): complete {pct}%",
+    "es": "Referencia PUCPR (SMS Brasil 2018–2023): completos {pct}%",
+}
+
+
+def cmd_calibrate(args) -> int:
+    path = args.file
+    if not path:
+        path = str(Path(__file__).resolve().parent.parent.parent
+                   / "examples" / "ipaws-2024-05-06.json")
+    try:
+        sample = load_sample(path)
+        entries = sample["entries"] if isinstance(sample, dict) else sample
+        summary = run_calibration(entries)
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"calibrate error: {exc}", file=sys.stderr)
+        return 1
+    if args.json:
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
+        return 0
+    print(CAL_LABEL[args.lang].format(
+        complete=summary["complete"], total=summary["total"],
+        pct=summary["complete_pct"], mean=summary["mean_score"]))
+    for element, pct in summary["element_pass_pct"].items():
+        print(f"{element}: {pct}%")
+    print(CAL_REF_LABEL[args.lang].format(
+        pct=summary["reference"]["complete_pct"]))
+    print(summary["weights_verdict"])
+    return 0
+
+
 def cmd_profile(args) -> int:
     if args.municipality:
         if not args.uf:
@@ -202,6 +243,12 @@ def main(argv=None) -> int:
     p.add_argument("--body", default="Defesa Civil", help="issuing body name (used with --municipality)")
     p.add_argument("--check-ibge", default="", help="check the shape of a 7-digit IBGE municipality code")
     p.set_defaults(func=cmd_profile)
+
+    p = sub.add_parser("calibrate", help="score the documented IPAWS calibration sample end-to-end and compare with the published PUCPR figures")
+    p.add_argument("file", nargs="?", default="")
+    p.add_argument("--lang", choices=("pt", "en", "es"), default="pt")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_calibrate)
 
     p = sub.add_parser("batch", help="lint a whole season archive and emit an HTML season report per municipality")
     p.add_argument("file")

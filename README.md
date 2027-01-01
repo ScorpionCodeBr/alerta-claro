@@ -65,6 +65,12 @@ street.
    identifier convention and IBGE geocode usage, with one synthetic
    example per hazard (`docs/cap-profile.md`, `alerta-claro profile`).
    A recommendation, not an official standard.
+8. **Is calibrated on real alerts**: the linter scored 482 real
+   historical CAP alerts from FEMA's public IPAWS archive end-to-end —
+   82.16% complete, against the PUCPR study's 1.83% for Brazilian
+   free-text SMS — and the published methodology note
+   (`docs/calibration.md`, `alerta-claro calibrate`) explains why the
+   scoring weights stay exactly as published.
 
 ## Quick start
 
@@ -77,6 +83,7 @@ alerta-claro template flood --lang pt              # a flood template (JSON)
 alerta-claro cap examples/alerta-completo.json -o alerta.xml
 alerta-claro corpus                                # score the failure-mode corpus
 alerta-claro batch examples/season-archive.json -o season.html   # season report
+alerta-claro calibrate                             # score 482 real IPAWS alerts vs the study
 ```
 
 An alert is a small JSON object — source, hazard, headline, location,

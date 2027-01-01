@@ -8,4 +8,4 @@ It sends nothing and integrates with no official system. It makes the
 official alert understandable BEFORE it is sent.
 """
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"

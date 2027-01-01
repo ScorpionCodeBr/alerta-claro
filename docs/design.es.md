@@ -167,7 +167,26 @@ identificadores y códigos. El perfil es una recomendación, no una
 norma oficial: el sistema oficial que el equipo ya usa prevalece
 donde difieran, y la herramienta sigue sin enviar nada.
 
-## 10. Para quién es
+## 10. Estudio de calibración
+
+`docs/calibration.es.md` relata el estudio de calibración: el revisor
+puntuó, de punta a punta, un dataset histórico documentado y público
+— 482 alertas CAP reales del archivo IPAWS de FEMA (Estados Unidos,
+semana del 2024-05-06, pruebas y demostraciones excluidas, recogidos
+el 2027-01-01; `tools/fetch_ipaws_sample.py` regenera la muestra y
+`alerta-claro calibrate` la puntúa de nuevo). El 82,16% de las
+alertas CAP estructuradas estaba completo, contra el 1,83% que el
+estudio de la PUCPR publicó para SMS brasileños de texto libre — una
+distancia de formato, no de esfuerzo, con las salvedades documentadas
+(el texto de área a nivel de condado hace de la cifra de lugar un
+techo; el artefacto de mapeo del peligro va al revés). Veredicto del
+estudio: **los pesos de puntuación quedan exactamente como están
+publicados** — ningún elemento está sistemáticamente sobre o
+infraponderado cuando se tienen en cuenta canal, formato y mapeo.
+Las direcciones de correo de los remitentes del CAP bruto nunca se
+guardan. Y 100 sigue significando completa, nunca correcta.
+
+## 11. Para quién es
 
 Para el coordinador municipal de defensa civil que es también el
 conductor, la secretaria y la oficina de prensa. La herramienta no

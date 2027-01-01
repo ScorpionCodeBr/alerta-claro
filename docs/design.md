@@ -154,7 +154,25 @@ The profile is a recommendation, not an official standard: the
 official system a team already uses wins where they differ, and the
 tool still sends nothing.
 
-## 10. Who it is for
+## 10. Calibration study
+
+`docs/calibration.md` reports the calibration study: the linter
+scored, end-to-end, a documented and publicly available historical
+dataset — 482 real CAP alerts from FEMA's IPAWS archive (United
+States, week of 2024-05-06, tests and demos excluded, retrieved
+2027-01-01; `tools/fetch_ipaws_sample.py` regenerates the sample and
+`alerta-claro calibrate` re-scores it). 82.16% of the structured CAP
+alerts were complete, against the 1.83% the PUCPR study published for
+Brazilian free-text SMS — a format gap, not an effort gap, with the
+documented caveats (county-level area text makes the location figure
+an upper bound; the hazard mapping artefact runs the other way). The
+study's verdict: **the scoring weights stay exactly as published** —
+no element is systematically over- or under-weighted once channel,
+format and mapping are accounted for. Sender e-mail addresses from
+the raw CAP are never stored. And 100 still means complete, never
+correct.
+
+## 11. Who it is for
 
 The municipal civil-defence coordinator who is also the driver, the
 secretary and the press office. The tool assumes no training: if a fix

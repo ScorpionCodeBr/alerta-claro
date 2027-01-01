@@ -69,6 +69,13 @@ que era sobre su calle.
    identificador de remitente estable y uso del geocódigo IBGE, con un
    ejemplo sintético por peligro (`docs/cap-profile.es.md`,
    `alerta-claro profile`). Una recomendación, no una norma oficial.
+8. **Está calibrado con alertas reales**: el revisor puntuó 482
+   alertas CAP históricos reales del archivo público IPAWS de FEMA,
+   de punta a punta — 82,16% completas, contra el 1,83% del estudio
+   de la PUCPR para SMS brasileños de texto libre — y la nota de
+   metodología publicada (`docs/calibration.es.md`,
+   `alerta-claro calibrate`) explica por qué los pesos de puntuación
+   quedan exactamente como están publicados.
 
 ## Inicio rápido
 
@@ -81,6 +88,7 @@ alerta-claro template flood --lang pt              # una plantilla de inundació
 alerta-claro cap examples/alerta-completo.json -o alerta.xml
 alerta-claro corpus                                # puntúa el corpus de modos de fallo
 alerta-claro batch examples/season-archive.json -o temporada.html  # informe de la temporada
+alerta-claro calibrate                             # puntúa 482 alertas IPAWS reales vs el estudio
 ```
 
 Un alerta es un objeto JSON pequeño — fuente, peligro, título, lugar,

@@ -2,8 +2,8 @@
 
 The v1.0 ruler counts **only work achievable with code and documents**
 ("só nós e código"): no sub-milestone depends on hardware, on any organ or
-company, on calendar time, or on adoption by anyone. Version stays in the
-0.1.x line until the ruler reaches 17/17.
+company, on calendar time, or on adoption by anyone. Version stayed in the
+0.1.x line until the ruler reached 17/17; it is now 1.0.0.
 
 ## Sub-milestones (17)
 
@@ -31,13 +31,15 @@ company, on calendar time, or on adoption by anyone. Version stays in the
 ### D — Depth (remaining)
 - [x] D1. Batch mode: lint a whole season archive of alerts at once and emit an HTML season report per municipality (the "1.83% of your city" report)
 - [x] D2. Brazilian CAP profile: documented sender-identifier conventions and IBGE geocode usage for municipal teams, with examples per hazard
-- [ ] D3. Calibration study: score a documented, publicly available historical alert dataset end-to-end and publish the methodology note comparing linter verdicts with the published completeness figures
+- [x] D3. Calibration study: score a documented, publicly available historical alert dataset end-to-end and publish the methodology note comparing linter verdicts with the published completeness figures
 
 ## Current state
 
-**16/17 sub-milestones = 94% of v1.0** (D1 batch season reports and
-the D2 Brazilian CAP profile landed after the initial build).
-Remaining: D3 — all pure code and documents, none requires any
-external actor. Sending alerts and integrating with official systems are
-**not** on this roadmap at any version: they are the official bodies' job,
-by design and by law.
+**17/17 sub-milestones = 100% of v1.0** (version 1.0.0). D3 landed
+last: 482 real CAP alerts from FEMA's public IPAWS archive scored
+end-to-end (82.16% complete vs the PUCPR study's published 1.83% for
+Brazilian free-text SMS), methodology note in PT/EN/ES
+(`docs/calibration.md`), and the documented verdict that the scoring
+weights stay exactly as published. Sending alerts and integrating
+with official systems are **not** on this roadmap at any version:
+they are the official bodies' job, by design and by law.

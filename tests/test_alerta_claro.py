@@ -339,4 +339,86 @@ def test_cap_export_still_validates_with_profile_sender():
 
 
 def test_version():
-    assert __version__ == "0.1.0"
+    assert __version__ == "1.0.0"
+
+
+# ---------- calibration study (D3) ----------
+
+SAMPLE_XML = """<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+<identifier>TEST-1</identifier><sender>person@example.gov</sender>
+<sent>2024-05-06T01:00:00-00:00</sent><status>Actual</status>
+<msgType>Alert</msgType><scope>Public</scope>
+<info><language>en-US</language><category>Met</category>
+<event>Flash Flood Warning</event><urgency>Immediate</urgency>
+<severity>Severe</severity><certainty>Likely</certainty>
+<effective>2024-05-06T01:00:00-00:00</effective>
+<expires>2024-05-06T04:00:00-00:00</expires>
+<senderName>National Weather Service</senderName>
+<headline>Flash Flood Warning issued</headline>
+<description>Water may rise rapidly in low areas.</description>
+<instruction>Move to higher ground now.</instruction>
+<area><areaDesc>Central County, river valley</areaDesc></area>
+</info></alert>"""
+
+
+def test_calibration_cap_mapping_and_privacy_rule():
+    from alerta_claro.calibration import cap_to_alert
+    event, alert = cap_to_alert(SAMPLE_XML)
+    assert event == "Flash Flood Warning"
+    assert alert.hazard == "flood"
+    assert alert.source == "National Weather Service"
+    # the CAP sender (a personal-style e-mail) is never used or stored
+    assert "person@example.gov" not in alert.to_dict().values()
+    assert alert.expires == "2024-05-06T04:00:00-00:00"
+    assert lint(alert).score == 100
+    assert cap_to_alert("not xml") is None
+    assert cap_to_alert("<alert/>") is None
+
+
+def test_calibration_extract_excludes_tests_and_demos():
+    from alerta_claro.calibration import extract_sample
+    demo = SAMPLE_XML.replace("Flash Flood Warning", "Demo Warning")
+    payload = {"IpawsArchivedAlerts": [
+        {"identifier": "A", "sent": "2024-05-06T01:00:00.000Z",
+         "originalMessage": SAMPLE_XML},
+        {"identifier": "B", "sent": "2024-05-06T02:00:00.000Z",
+         "originalMessage": demo},
+    ]}
+    entries = extract_sample(payload)
+    assert [e["identifier"] for e in entries] == ["A"]
+
+
+def test_calibration_on_the_bundled_ipaws_sample():
+    from alerta_claro.calibration import load_sample, run_calibration
+    sample = load_sample(str(EXAMPLES / "ipaws-2024-05-06.json"))
+    assert sample["synthetic"] is False
+    assert "IPAWS" in sample["dataset"]
+    summary = run_calibration(sample["entries"])
+    # the documented week (2024-05-06 to 2024-05-13), tests/demos out
+    assert summary["total"] == 482
+    assert summary["complete"] == 396
+    assert summary["complete_pct"] == 82.16
+    assert summary["mean_score"] == 94.9
+    # structured CAP beats the free-text SMS reference on the elements
+    # the PUCPR study published, except hazard identification
+    comp = summary["comparison"]
+    assert comp["location"]["reference_pct"] == 5.9
+    assert comp["location"]["sample_pct"] == 100.0
+    assert comp["expires"]["sample_pct"] == 100.0
+    assert comp["consequences"]["delta_points"] > 80
+    assert comp["hazard"]["sample_pct"] < comp["hazard"]["reference_pct"]
+    assert summary["complete_delta_points"] == 80.33
+    assert "Weights unchanged" in summary["weights_verdict"]
+    # no e-mail address is stored anywhere in the sample
+    raw = (EXAMPLES / "ipaws-2024-05-06.json").read_text(encoding="utf-8")
+    assert not re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", raw)
+
+
+def test_cli_calibrate(capsys):
+    from alerta_claro.cli import main
+    assert main(["calibrate", "--json"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["total"] == 482 and data["complete_pct"] == 82.16
+    assert main(["calibrate"]) == 0
+    out = capsys.readouterr().out
+    assert "Completos: 396/482" in out and "1.83%" in out
